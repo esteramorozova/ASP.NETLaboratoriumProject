@@ -1,0 +1,44 @@
+﻿@model Post
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Dodaj post</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label" asp-for="Content">Zawartość postu</label>
+        <input class="form-label" asp-for="Content"/>
+        <span class="text-danger" asp-validation-for="Content"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Author">Autor postu</label>
+        <input class="form-label" asp-for="Author"/>
+        <span class="text-danger" asp-validation-for="Author"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Posted">Data publikacji</label>
+        <input class="form-label" asp-for="Posted"/>
+        <span class="text-danger" asp-validation-for="Posted"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Tags">Tagi</label>
+        <input class="form-label" asp-for="Tags"/>
+        <span class="text-danger" asp-validation-for="Tags"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Comments">Komentarze</label>
+        <input class="form-label" asp-for="Comments"/>
+        <span class="text-danger" asp-validation-for="Comments"></span>
+    </div>
+    
+    <div class="mb-3">
+        <button class="btn btn-primary" type="submit">Zapisz</button>
+    </div>
+    
+</form>

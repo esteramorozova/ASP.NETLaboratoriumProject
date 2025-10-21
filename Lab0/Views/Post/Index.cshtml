@@ -1,0 +1,19 @@
+﻿@model List<Post>
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Posty</h2>
+<a class="btn btn-outline-primary" asp-controller="Post" asp-action="Create">Dodaj post</a>
+<h3>Lista</h3>
+<ul>
+    @{
+        foreach (var obj  in Model)
+        {
+            <li>@obj.Content</li>;
+
+        }
+    }
+</ul>
