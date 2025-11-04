@@ -8,13 +8,13 @@
 <h2>Dodaj post</h2>
 <form asp-action="Create" method="post">
     <div class="mb-3">
-        <label class="form-label" asp-for="Content">Zawartość postu</label>
+        <label class="form-label" asp-for="Content"></label>
         <input class="form-label" asp-for="Content"/>
         <span class="text-danger" asp-validation-for="Content"></span>
     </div>
     
     <div class="mb-3">
-        <label class="form-label" asp-for="Author">Autor postu</label>
+        <label class="form-label" asp-for="Author">Nazwa użytkownika</label>
         <input class="form-label" asp-for="Author"/>
         <span class="text-danger" asp-validation-for="Author"></span>
     </div>

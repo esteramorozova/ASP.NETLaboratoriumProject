@@ -1,0 +1,13 @@
+﻿@model Post
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Czy na pewno usunąć post o zawartości @Model.Content?</h2>
+<form asp-action="DeleteConfirm">
+    <input asp-for="Id"/>
+    <button class="btn btn-danger">Usuń</button>
+</form>
+
