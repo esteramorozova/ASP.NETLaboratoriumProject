@@ -23,20 +23,19 @@ public class Post
     
     [Required]
     [StringLength(maximumLength: 100, MinimumLength = 2)]
-    [Display(Name = "Imię i nazwisko")]
-    public string? Content { get; set; }
     [Display(Name = "Zawartość postu")]
+    public string? Content { get; set; }
     
     [Required]
+    [Display(Name = "Nazwa użytkownika")]
     public string Author { get; set; }
-    [Display(Name = "nazwa użytkownika")]
     
     [DataType(DataType.Date)]
     public DateTime Posted { get; set; }
     
-    public string Tags { get; set; }
+    public string? Tags { get; set; }
     
     
-    public string Comments { get; set; }
+    public string? Comments { get; set; }
     
 }

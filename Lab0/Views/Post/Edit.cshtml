@@ -5,4 +5,41 @@
     Layout = "_Layout";
 }
 
-<h2>title</h2>
+<h2>Edytuj post</h2>
+<form asp-action="Edit" method="post">
+    <input asp-for="Id"/>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Content"></label>
+        <input class="form-control" asp-for="Content"/>
+        <span class="text-danger" asp-validation-for="Content"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Author"></label>
+        <input class="form-control" asp-for="Author"/>
+        <span class="text-danger" asp-validation-for="Author"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Posted">Data publikacji</label>
+        <input class="form-control" asp-for="Posted"/>
+        <span class="text-danger" asp-validation-for="Posted"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Tags">Tagi</label>
+        <input class="form-control" asp-for="Tags"/>
+        <span class="text-danger" asp-validation-for="Tags"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Comments">Komentarze</label>
+        <input class="form-control" asp-for="Comments"/>
+        <span class="text-danger" asp-validation-for="Comments"></span>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn btn-primary" type="submit">Zapisz</button>
+    </div>
+
+</form>
