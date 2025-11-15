@@ -5,17 +5,16 @@ namespace Lab0.Controllers;
 
 public class PostController : Controller
 {
-    private readonly IPostService _postService;
+    private static Dictionary<int, Post> posts = new() {
+        { 1, new Post { Id = 1, Content = "ala ma kota", Author = "ewa" } },
+        { 2, new Post { Id = 2, Content = "ania ma psa", Author = "eryk" } },
+    };
 
-    public PostController(IPostService postService)
-    {
-        _postService = postService;
-    }
-
+    private static int i = 2;
     // GET
     public IActionResult Index()
     {
-        return View(_postService.GetPosts());
+        return View(posts.Values.ToList());
     }
 
     [HttpGet] //wywietlenie formularza dodania obiektu
@@ -32,16 +31,16 @@ public class PostController : Controller
             return View(model);
         }
         // zapisanie obiektu
-        _postService.AddPost(model);
+        model.Id = ++i;
+        posts.Add(model.Id, model);
         return RedirectToAction("Index"); // przejdz do listy obiektow
     }
 
     public IActionResult Details(int id)
     {
-        var post = _postService.GetContactById(id);
-        if (post != null)
+        if (posts.ContainsKey(id))
         {
-            return View(post);
+            return View(posts[id]);
         }
         else
         {
@@ -51,10 +50,9 @@ public class PostController : Controller
     
     public IActionResult Edit(int id)
     {
-        var post = _postService.GetContactById(id);
-        if (post != null)
+        if (posts.ContainsKey(id))
         {
-            return View(post);
+            return View(posts[id]);
         }
         else
         {
@@ -71,10 +69,7 @@ public class PostController : Controller
             return View(model);
         }
         //  aktualizacja obiektu 
-        if (!_postService.UpdatePost(model))
-        {
-            return NotFound();
-        }
+        posts[model.Id] = model;
         return RedirectToAction("Index");        // przejdz do listy obiektow
     }
 
@@ -82,10 +77,9 @@ public class PostController : Controller
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        var post = _postService.GetContactById(id);
-        if (post != null)
+        if (posts.ContainsKey(id))
         {
-            return View(post);
+            return View(posts[id]);
         }
         else
         {
@@ -96,10 +90,7 @@ public class PostController : Controller
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        if (!_postService.DeletePostById(id))
-        {
-            return NotFound();
-        }
+        posts.Remove(id);
         return RedirectToAction("Index");
     }
     
