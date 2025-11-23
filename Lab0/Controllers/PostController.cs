@@ -3,19 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Lab0.Controllers;
 
-public class PostController : Controller
+public class PostController(IPostService service) : Controller
 {
-    private readonly IPostService _postService;
-
-    public PostController(IPostService postService)
-    {
-        _postService = postService;
-    }
-
     // GET
     public IActionResult Index()
     {
-        return View(_postService.GetPosts());
+        return View(service.GetPosts());
     }
 
     [HttpGet] //wywietlenie formularza dodania obiektu
@@ -31,15 +24,14 @@ public class PostController : Controller
         {
             return View(model);
         }
-        // zapisanie obiektu
-        _postService.AddPost(model);
+        service.AddPost(model);
         return RedirectToAction("Index"); // przejdz do listy obiektow
     }
 
     public IActionResult Details(int id)
     {
-        var post = _postService.GetPostById(id);
-        if (post != null)
+        var post = service.GetPostById(id);
+        if (post is not null)
         {
             return View(post);
         }
@@ -48,11 +40,11 @@ public class PostController : Controller
             return NotFound();
         }
     }
-    
+    [HttpGet]
     public IActionResult Edit(int id)
     {
-        var post = _postService.GetPostById(id);
-        if (post != null)
+        var post = service.GetPostById(id);
+        if (post is not null)
         {
             return View(post);
         }
@@ -62,7 +54,6 @@ public class PostController : Controller
         }
 
     }
-
     [HttpPost]    
     public IActionResult Edit(Post model)
     {
@@ -71,19 +62,15 @@ public class PostController : Controller
             return View(model);
         }
         //  aktualizacja obiektu 
-        if (!_postService.UpdatePost(model))
-        {
-            return NotFound();
-        }
+        service.UpdatePost(model);
         return RedirectToAction("Index");        // przejdz do listy obiektow
     }
-
     
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        var post = _postService.GetPostById(id);
-        if (post != null)
+        var post = service.GetPostById(id);
+        if (post is not null)
         {
             return View(post);
         }
@@ -96,8 +83,9 @@ public class PostController : Controller
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        _postService.DeletePostById(id);
+        service.DeletePostById(id);
         return RedirectToAction("Index");
     }
+    
     
 }

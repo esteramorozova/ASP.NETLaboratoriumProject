@@ -9,10 +9,10 @@ public class AppDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         // uni
-        //optionsBuilder.UseSqlite(@"Data Source=d:\data\Posts-gr1.db");
+        optionsBuilder.UseSqlite(@"Data Source=d:\data\Posts-gr1.db");
     
         // private laptop
-         optionsBuilder.UseSqlite("Data Source=Data/Contacts-gr1.db");
+         //optionsBuilder.UseSqlite("Data Source=Data/Contacts-gr1.db");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
