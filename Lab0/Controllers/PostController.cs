@@ -5,16 +5,17 @@ namespace Lab0.Controllers;
 
 public class PostController : Controller
 {
-    private static Dictionary<int, Post> posts = new() {
-        { 1, new Post { Id = 1, Content = "ala ma kota", Author = "ewa" } },
-        { 2, new Post { Id = 2, Content = "ania ma psa", Author = "eryk" } },
-    };
+    private readonly IPostService _postService;
 
-    private static int i = 2;
+    public PostController(IPostService postService)
+    {
+        _postService = postService;
+    }
+
     // GET
     public IActionResult Index()
     {
-        return View(posts.Values.ToList());
+        return View(_postService.GetPosts());
     }
 
     [HttpGet] //wywietlenie formularza dodania obiektu
@@ -31,16 +32,16 @@ public class PostController : Controller
             return View(model);
         }
         // zapisanie obiektu
-        model.Id = ++i;
-        posts.Add(model.Id, model);
+        _postService.AddPost(model);
         return RedirectToAction("Index"); // przejdz do listy obiektow
     }
 
     public IActionResult Details(int id)
     {
-        if (posts.ContainsKey(id))
+        var post = _postService.GetPostById(id);
+        if (post != null)
         {
-            return View(posts[id]);
+            return View(post);
         }
         else
         {
@@ -50,9 +51,10 @@ public class PostController : Controller
     
     public IActionResult Edit(int id)
     {
-        if (posts.ContainsKey(id))
+        var post = _postService.GetPostById(id);
+        if (post != null)
         {
-            return View(posts[id]);
+            return View(post);
         }
         else
         {
@@ -69,7 +71,10 @@ public class PostController : Controller
             return View(model);
         }
         //  aktualizacja obiektu 
-        posts[model.Id] = model;
+        if (!_postService.UpdatePost(model))
+        {
+            return NotFound();
+        }
         return RedirectToAction("Index");        // przejdz do listy obiektow
     }
 
@@ -77,9 +82,10 @@ public class PostController : Controller
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        if (posts.ContainsKey(id))
+        var post = _postService.GetPostById(id);
+        if (post != null)
         {
-            return View(posts[id]);
+            return View(post);
         }
         else
         {
@@ -90,7 +96,7 @@ public class PostController : Controller
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        posts.Remove(id);
+        _postService.DeletePostById(id);
         return RedirectToAction("Index");
     }
     

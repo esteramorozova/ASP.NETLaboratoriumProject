@@ -41,7 +41,7 @@ public class PostMemoryService: IPostService
         return false;
     }
 
-    public Post? GetContactById(int id)
+    public Post? GetPostById(int id)
     {
         if (posts.ContainsKey(id))
         {

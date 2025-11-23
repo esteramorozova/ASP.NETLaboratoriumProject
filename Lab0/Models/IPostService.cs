@@ -6,5 +6,5 @@ public interface IPostService
     void AddPost(Post post);
     bool UpdatePost(Post post);
     bool DeletePostById(int id);
-    Post? GetContactById(int id);
+    Post? GetPostById(int id);
 }
