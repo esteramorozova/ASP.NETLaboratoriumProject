@@ -1,19 +1,30 @@
 ﻿using Lab0.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Lab0.Controllers;
 
-public class PostController(IPostService service) : Controller
+public class PostController(IPostService service, ICategoryService categoryService) : Controller
 {
     // GET
-    public IActionResult Index()
+    /*public IActionResult Index()
     {
         return View(service.GetPosts());
+    }
+    */
+    
+    // Controllers/PostController.cs (fragment)
+    public IActionResult Index(int page = 1, int pageSize = 10)
+    {
+        var (vm, ok) = service.GetPage(page, pageSize);
+        if (!ok) return NotFound(); // lub inna obsługa błędu
+        return View(vm);
     }
 
     [HttpGet] //wywietlenie formularza dodania obiektu
     public IActionResult Create()
     {
+        LoadCategories();
         return View();
     }
 
@@ -22,6 +33,7 @@ public class PostController(IPostService service) : Controller
     {
         if (!ModelState.IsValid)
         {
+            LoadCategories(model.CategoryId);
             return View(model);
         }
         service.AddPost(model);
@@ -46,6 +58,7 @@ public class PostController(IPostService service) : Controller
         var post = service.GetPostById(id);
         if (post is not null)
         {
+            LoadCategories(post.CategoryId);
             return View(post);
         }
         else
@@ -59,6 +72,7 @@ public class PostController(IPostService service) : Controller
     {
         if (!ModelState.IsValid)
         {
+            LoadCategories(model.CategoryId);
             return View(model);
         }
         //  aktualizacja obiektu 
@@ -72,6 +86,7 @@ public class PostController(IPostService service) : Controller
         var post = service.GetPostById(id);
         if (post is not null)
         {
+            LoadCategories(post.CategoryId);
             return View(post);
         }
         else
@@ -85,6 +100,12 @@ public class PostController(IPostService service) : Controller
     {
         service.DeletePostById(id);
         return RedirectToAction("Index");
+    }
+    
+    private void LoadCategories(int? selected = null)
+    {
+        var categories = categoryService.GetAll();
+        ViewBag.Categories = new SelectList(categories, "Id", "Name", selected);
     }
     
     

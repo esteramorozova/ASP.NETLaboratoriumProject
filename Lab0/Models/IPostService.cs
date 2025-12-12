@@ -2,6 +2,8 @@
 
 public interface IPostService
 {
+    (PostListViewModel PagedPosts, bool Success) GetPage(int page, int pageSize);
+    
     List<Post> GetPosts();
     void AddPost(Post post);
     bool UpdatePost(Post post);

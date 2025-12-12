@@ -17,6 +17,46 @@ namespace Lab0.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.11");
 
+            modelBuilder.Entity("Lab0.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Posty ogólne",
+                            Name = "Ogólne"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Nowości technologiczne",
+                            Name = "Tech"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Styl życia",
+                            Name = "Lifestyle"
+                        });
+                });
+
             modelBuilder.Entity("Lab0.Models.Post", b =>
                 {
                     b.Property<int>("Id")
@@ -26,6 +66,9 @@ namespace Lab0.Migrations
                     b.Property<string>("Author")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Comments")
                         .HasColumnType("TEXT");
@@ -43,6 +86,8 @@ namespace Lab0.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Posts");
 
                     b.HasData(
@@ -50,6 +95,7 @@ namespace Lab0.Migrations
                         {
                             Id = 1,
                             Author = "ewa12",
+                            CategoryId = 1,
                             Content = "ala ma kota",
                             Posted = new DateTime(2025, 9, 11, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
@@ -57,6 +103,7 @@ namespace Lab0.Migrations
                         {
                             Id = 2,
                             Author = "piotreW",
+                            CategoryId = 1,
                             Comments = "so sad",
                             Content = "nie ma już psa",
                             Posted = new DateTime(2025, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -66,9 +113,26 @@ namespace Lab0.Migrations
                         {
                             Id = 3,
                             Author = "crazy_woman123",
+                            CategoryId = 3,
                             Content = "pozdrowienia z wakacji",
                             Posted = new DateTime(2025, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
+                });
+
+            modelBuilder.Entity("Lab0.Models.Post", b =>
+                {
+                    b.HasOne("Lab0.Models.Category", "Category")
+                        .WithMany("Posts")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Lab0.Models.Category", b =>
+                {
+                    b.Navigation("Posts");
                 });
 #pragma warning restore 612, 618
         }

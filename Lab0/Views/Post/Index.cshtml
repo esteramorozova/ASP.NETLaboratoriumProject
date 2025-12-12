@@ -1,38 +1,47 @@
-﻿@model List<Post>
-
-@{
-    ViewBag.Title = "title";
-    Layout = "_Layout";
-}
+﻿@model Lab0.Models.PostListViewModel
 
 <h2>Posty</h2>
 <a class="btn btn-outline-primary" asp-controller="Post" asp-action="Create">Dodaj post</a>
-<h3>Lista</h3>
-@if (Model.Count > 0)
+
+@if (Model.Items.Count > 0)
 {
     <table class="table">
         <thead>
-        <th>@Html.DisplayNameFor(model => model[0].Content)</th>
-        <th>@Html.DisplayNameFor(model => model[0].Author)</th>
+        <th>@Html.DisplayNameFor(m => m.Items[0].Content)</th>
+        <th>@Html.DisplayNameFor(m => m.Items[0].Author)</th>
+        <th>Kategoria</th>
         <th>Akcje</th>
         </thead>
         <tbody>
-        @{
-            foreach (var obj in Model)
-            {
-                <tr>
-                    <td>@obj.Content</td>
-                    <td>@obj.Author</td>
-                    <td>
-                        <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
-                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@obj.Id">Edycja</a>
-                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@obj.Id">Usuń</a>
-                    </td>
-                </tr>
-            }
+        @foreach (var obj in Model.Items)
+        {
+            <tr>
+                <td>@obj.Content</td>
+                <td>@obj.Author</td>
+                <td>@obj.Category?.Name</td>
+                <td>
+                    <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
+                    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@obj.Id">Edycja</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@obj.Id">Usuń</a>
+                </td>
+            </tr>
         }
         </tbody>
     </table>
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">« Poprzednia</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Strona @Model.Page z @Model.TotalPages</span>
+            </li>
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">Następna »</a>
+            </li>
+        </ul>
+    </nav>
 }
 else
 {

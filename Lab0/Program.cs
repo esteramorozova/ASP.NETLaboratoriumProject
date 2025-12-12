@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>();
 builder.Services.AddTransient<IPostService, PostDbService>();
+builder.Services.AddTransient<ICategoryService, CategoryDbService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

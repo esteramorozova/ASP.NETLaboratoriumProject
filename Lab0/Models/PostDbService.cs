@@ -1,11 +1,33 @@
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 namespace Lab0.Models;
 
 public class PostDbService(AppDbContext context, ILogger<PostDbService> logger) : IPostService
 {
+   
+    public (PostListViewModel, bool) GetPage(int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+
+        var query = context.Posts.Include(p => p.Category).OrderBy(p => p.Id);
+        var total = query.Count();
+        var items = query.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+        var vm = new PostListViewModel
+        {
+            Items = items,
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total
+        };
+        return (vm, true);
+    }
+    
+    
     public List<Post> GetPosts()
     {
-        return context.Posts.ToList();
+        return context.Posts.Include(p => p.Category).ToList();
     }
 
     public void AddPost(Post post)
@@ -44,7 +66,6 @@ public class PostDbService(AppDbContext context, ILogger<PostDbService> logger) 
 
     public Post? GetPostById(int id)
     {
-        var post = context.Posts.Find(id);
-        return post;
+        return context.Posts.Include(p => p.Category).FirstOrDefault(p => p.Id == id);
     }
 }

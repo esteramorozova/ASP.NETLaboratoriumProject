@@ -26,6 +26,14 @@
     </div>
     
     <div class="mb-3">
+        <label class="form-label" asp-for="CategoryId">Kategoria</label>
+        <select class="form-select" asp-for="CategoryId" asp-items="ViewBag.Categories">
+            <option value="">-- wybierz kategorię --</option>
+        </select>
+        <span class="text-danger" asp-validation-for="CategoryId"></span>
+    </div>
+    
+    <div class="mb-3">
         <label class="form-label" asp-for="Tags">Tagi</label>
         <input class="form-control" asp-for="Tags"/>
         <span class="text-danger" asp-validation-for="Tags"></span>
