@@ -18,4 +18,10 @@
       <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.11" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Views\Calculator\Error.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Calculator\Form.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Calculator\Result.cshtml" />
+    </ItemGroup>
+
 </Project>
